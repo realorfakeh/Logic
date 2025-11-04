@@ -1,0 +1,3544 @@
+<html lang="en"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjgyYmFmNDIwZTY0YmFhOTkyN2M0YTgwNDQ3MTQzMmFiMTc2OGMxMDkiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDE3NjE1MDc0ODM3MjIzMjQ4OSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzRlYjc3MDdjYjdiMmEwZmVfbG9naWNfcmVhc29uaW5nX3NpdGUgKDcpLmh0bWwtODAwIn0sImV4cCI6MTc2MTgxNzQ4NCwiaWF0IjoxNzYxODEzODg0LCJhbGciOiJSUzI1NiJ9.Ze08KSN1Npvdk4nPaWfDjWM2HN456l4YCNVDrkCvSb-vJoIPFukK0_TX23kC0SC1egtr6PbH4V7OFrvzzMjgj6WxwrK_N49W14tXQa4eQApnV1TJPYhCqM0U4FPy28zsKw7X_sZB3mlHLmWH5cgYSedh2ti3SNcn9VKV7CQNrbUpTm1RoKrwTfiB5mI-FQZ_LuTXRRJLl0bUCMggsWhAvEoj8bdO02zSUUU4ZBPEp5zsV3ojmK_eLI4E958iqwFnbeNoMeHJq1xxEx_XK5VPPs1vJ9BC4HvGrdc86plJf3a2FXFBKIIZiRdg6nfjo8Rx2EbTQDwHB2jBcMwCmh5cqg","c_4eb7707cb7b2a0fe_logic_reasoning_site (7).html-800")</script><script>'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash-preview-09-2025","imageModelName":"imagen-3.0-generate-002","imageEditModelName":"gemini-2.5-flash-image-preview","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20"]})</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic and Computer Addition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base Styles --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+           /* Adjust scroll padding based on final sticky nav height */
+           scroll-padding-top: 90px; /* Increased slightly for potential wrapping */
+        }
+
+        body {
+            font-family: 'Lato', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #2c3e50; 
+            background-color: #f4f7f6; 
+            min-height: 100vh;
+            /* Adjust padding-top based on final sticky nav height */
+            padding-top: 0px; /* Increased slightly */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Added for smooth dark mode transition */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 20px 20px; /* No top padding needed */
+        }
+
+        header {
+            background: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 0; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border-bottom: 4px solid #005a9c; 
+            position: relative; 
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header h1 {
+            color: #004070; 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            padding-top: 30px; /* Increased padding top */
+            transition: color 0.3s ease;
+        }
+
+        header p {
+            color: #555;
+            font-size: 1.2em;
+            transition: color 0.3s ease;
+        }
+
+        /* --- Header Links --- */
+        .header-links-container-left {
+            position: absolute;
+            top: 25px;
+            left: 30px; 
+        }
+        
+        .header-links-container-right {
+            position: absolute;
+            top: 25px;
+            right: 30px; 
+        }
+        
+        .header-link-btn { 
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #005a9c;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.9em; 
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            background: none; 
+            border: 1px solid #005a9c; 
+        }
+        
+        .header-link-btn:hover {
+            background-color: #e6f0f7;
+        }
+        
+        /* --- STICKY NAVIGATION STYLES --- */
+        .nav-buttons {
+            position: sticky;
+            top: 0; 
+            background-color: #ffffff; 
+            padding: 15px 10px; 
+            margin: 0; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+            z-index: 999; 
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-btn {
+            background: #e9ecef; 
+            color: #005a9c; 
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #dcdfe2; 
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #005a9c; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 90, 156, 0.2);
+        }
+        
+        /* --- DROPDOWN STYLES --- */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            background-color: #ffffff;
+            min-width: 240px; 
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            z-index: 1000; /* Ensure dropdown is above sticky nav shadow */
+            border: 1px solid #eee;
+            margin-top: 5px; 
+            overflow: hidden; 
+            /* Position dropdowns better on mobile */
+            left: 50%;
+            transform: translateX(-50%);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        /* Adjust positioning for dropdowns within the sticky nav */
+        .nav-buttons .dropdown-content {
+             margin-top: 5px; /* Consistent spacing */
+        }
+
+
+        .dropdown-item {
+            color: #005a9c;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f4f7f6; 
+        }
+        
+        .dropdown-item.active {
+            background-color: #e6f0f7; 
+            color: #004070;
+        }
+        
+        .dropdown-content.show {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        /* --- CONTENT SECTION --- */
+        .content-section {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid #005a9c;
+            display: none;
+            margin-top: 20px; /* Add space between nav and first section */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        #main-content > .content-section:first-child {
+            margin-top: 0; /* Remove margin for the very first section */
+        }
+
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #004070;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #005a9c;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+            transition: color 0.3s ease;
+        }
+        
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            transition: color 0.3s ease;
+        }
+
+        /* --- Cards and Definitions --- */
+        .operator-card, .definition, .example-box {
+             background: #fafafa;
+             padding: 20px;
+             margin: 20px 0;
+             border-radius: 8px;
+             border-left: 4px solid #005a9c;
+             transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .definition {
+             background: #e6f0f7; 
+        }
+         .example-box {
+             background: #fdfdfd;
+             border-left-color: #6c757d; 
+             border: 1px solid #eee;
+         }
+
+        .operator-card h4 {
+            color: #005a9c;
+            margin-bottom: 10px;
+        }
+        
+        .definition p {
+            margin: 5px 0;
+        }
+        
+        .definition strong {
+            color: #004070;
+            transition: color 0.3s ease;
+        }
+        
+        /* --- Lists --- */
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+            padding-left: 0; /* Reset default padding */
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        /* --- Tables --- */
+        /* NEW: Table Wrapper for Scrolling */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0; /* Add margin around the wrapper */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        table {
+            width: 100%;
+            /* Removed max-width, wrapper handles constraint */
+            border-collapse: collapse;
+            /* Removed margin, wrapper handles it */
+            margin: 0; 
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden; 
+            min-width: 300px; /* Ensure table has some minimum width */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        /* Style simple 2-col table differently if needed */
+        #table-neg {
+             max-width: 200px; /* Can keep max-width on simple ones */
+        }
+
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            white-space: nowrap; /* Prevent text wrapping in cells */
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+        
+        th {
+            background: #004070; 
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9ff;
+            transition: background-color 0.3s ease;
+        }
+
+        tr.highlighted {
+            background: #fffacd !important;
+            font-weight: bold;
+            border: 2px solid #ffc107;
+        }
+
+        .words-table {
+             min-width: 500px; /* Give words table more space */
+        }
+
+        /* --- Truth Values & Interactive Sections --- */
+        .truth-value-true {
+            color: #28a745;
+        }
+
+        .truth-value-false {
+            color: #dc3545;
+        }
+
+        .interactive-table-section {
+            background: #f4f7f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #005a9c;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .table-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .table-controls label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .reset-btn, .action-btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .reset-btn {
+            background: #6c757d; 
+            color: white;
+        }
+        .action-btn {
+            background: #005a9c;
+            color: white;
+            font-weight: bold; /* Keep bold */
+        }
+        .action-btn:hover { background: #004070; }
+        .reset-btn:hover { background: #5a6268; }
+        
+        /* --- TRUTH TABLE BUILDER --- */
+        #builder-table-container table {
+            min-width: 600px; /* Ensure builder table has enough space */
+        }
+        
+        .builder-cell {
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .builder-cell:hover { background: #f0f0f0; }
+        .builder-cell.correct { background-color: #e8f8e9; color: #155724; border: 2px solid #28a745; }
+        .builder-cell.incorrect { background-color: #f8e8e8; color: #721c24; border: 2px solid #dc3545; }
+        #builder-check-btn { margin-top: 15px; }
+
+        /* --- QUIZ --- */
+        /* --- NEW QUIZ STYLES --- */
+        .quiz-question-card { 
+            background: #fdfdfd; 
+            border: 1px solid #ddd; 
+            padding: 25px; 
+            margin: 20px 0; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); 
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; margin: 15px 0; }
+        
+        /* Style for the options generated by JS */
+        .quiz-options label { 
+            display: block;
+            background: #f8f9fa; 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 1px solid #eee; 
+            cursor: pointer; 
+            transition: all 0.2s ease-in-out; 
+        }
+        .quiz-options label:hover:not(.disabled) { 
+            background: #e6f0f7; 
+            border-color: #005a9c; 
+        }
+        .quiz-options input[type="radio"] { 
+            margin-right: 10px; 
+        }
+
+        /* Classes to be added by JS */
+        .quiz-options label.correct {
+            background: #e8f8e9;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: bold;
+        }
+        .quiz-options label.incorrect {
+            background: #f8e8e8;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: bold;
+        }
+        .quiz-options label.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+
+        .feedback-box { 
+            display: none; 
+            padding: 15px; 
+            margin-top: 20px; 
+            border-radius: 8px; 
+            font-weight: 500; 
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .feedback-box.correct { background: #e8f8e9; border: 2px solid #28a745; color: #155724; }
+        .feedback-box.incorrect { background: #f8e8e8; border: 2px solid #dc3545; color: #721c24; }
+        .feedback-box h4 { margin-top: 0; margin-bottom: 10px; }
+        .feedback-box a { color: #0056b3; font-weight: bold; cursor: pointer; }
+        
+        #quiz-results-summary { 
+            background: #e6f0f7; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 10px; 
+            border-left: 5px solid #005a9c; 
+            text-align: center; 
+            display: none; 
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        #quiz-results-summary h3 { margin-top: 0; color: #004070; transition: color 0.3s ease; }
+        
+        /* --- END NEW QUIZ STYLES --- */
+        
+        /* --- RESOURCES --- */
+        .resource-card { 
+            background: #ffffff; 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 10px; 
+            border-left: 5px solid #005a9c; 
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .resource-card a { color: #005a9c; text-decoration: none; font-weight: bold; transition: color 0.3s ease; }
+        .resource-card a:hover { text-decoration: underline; }
+        .resource-card .cheatsheet-btn { 
+            display: inline-block; 
+            background: #005a9c; 
+            color: white; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+        }
+        .resource-card .cheatsheet-btn:hover { 
+            background: #004070; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 10px rgba(0, 90, 156, 0.2); 
+        }
+        .video-placeholder { 
+            background: #343a40; 
+            color: white; 
+            padding: 60px 20px; 
+            text-align: center; 
+            border-radius: 8px; 
+            margin-top: 10px; 
+            cursor: pointer; 
+            transition: background-color 0.3s; 
+        }
+        .video-placeholder:hover { background-color: #495057; }
+        .video-placeholder p { font-size: 1.2em; font-family: 'Montserrat', sans-serif; }
+        .video-placeholder-link { text-decoration: none; }
+
+        /* --- MODALS --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; overflow-y: auto; padding: 20px 0; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content { 
+            background: #ffffff; 
+            padding: 30px 40px; 
+            border-radius: 8px; 
+            max-width: 500px; 
+            width: 90%; 
+            position: relative; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2); 
+            transform: translateY(-20px); 
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease; 
+            margin: auto; 
+        }
+        .modal-content.modal-xlarge { max-width: 1100px; }
+        .modal-overlay.show .modal-content { transform: translateY(0); }
+        .modal-close { position: absolute; top: 10px; right: 15px; font-size: 2.2em; color: #aaa; cursor: pointer; line-height: 1; transition: color 0.3s; }
+        .modal-close:hover { color: #333; }
+        .modal-content h2 { border-bottom: none; padding-bottom: 0; margin-bottom: 15px; text-align: center; }
+        .modal-content .about-description { font-style: italic; color: #555; text-align: center; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .uni-logo { height: 1.5em; width: auto; vertical-align: middle; }
+        .about-us-list { margin-left: 0; list-style-type: none; padding-top: 10px; }
+        .about-us-list li { font-size: 1.1em; margin: 15px 0; font-weight: 700; color: #2c3e50; display: flex; align-items: center; gap: 15px; }
+        .about-us-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #eee; transition: border-color 0.3s ease; }
+        
+        /* --- CHEAT SHEET MODAL --- */
+        .cheatsheet-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .cheatsheet-column {
+            width: 48%;
+            min-width: 300px;
+        }
+        .cheatsheet-column h3 {
+            font-size: 1.4em;
+            color: #004070;
+            border-bottom: 2px solid #005a9c;
+            padding-bottom: 5px;
+            margin-top: 0;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .cheatsheet-column h4 {
+            font-size: 1.1em;
+            color: #005a9c;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        .cheatsheet-column p {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        .cheatsheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        .cheatsheet-table th, .cheatsheet-table td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+        .cheatsheet-table th {
+            background: #f4f7f6;
+            color: #004070;
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        #cheatsheet-print-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+        }
+        
+        /* --- PRINT STYLES FOR CHEAT SHEET --- */
+        @media print {
+            body.printing-cheatsheet > * {
+                display: none !important;
+            }
+            body.printing-cheatsheet #cheatsheet-modal {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                background: #fff !important;
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            body.printing-cheatsheet #cheatsheet-modal .modal-content {
+                display: block !important;
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 10px !important;
+            }
+            body.printing-cheatsheet #cheatsheet-modal .modal-close,
+            body.printing-cheatsheet #cheatsheet-modal #cheatsheet-print-btn {
+                display: none !important;
+            }
+        }
+        
+        /* --- TOOLTIPS --- */
+        .tooltip { position: relative; cursor: help; border-bottom: 2px dotted #005a9c; }
+        .tooltip .tooltip-text { 
+            visibility: hidden; 
+            width: 250px; 
+            background-color: #343a40; 
+            color: #fff; 
+            text-align: center; 
+            padding: 8px; 
+            border-radius: 6px; 
+            font-size: 0.9em; 
+            font-weight: normal; 
+            line-height: 1.5; 
+            position: absolute; 
+            z-index: 10; 
+            bottom: 125%; 
+            left: 50%; 
+            margin-left: -125px; 
+            opacity: 0; 
+            transition: opacity 0.3s, background-color 0.3s, color 0.3s; 
+        }
+        .tooltip .tooltip-text::after { 
+            content: ""; 
+            position: absolute; 
+            top: 100%; 
+            left: 50%; 
+            margin-left: -5px; 
+            border-width: 5px; 
+            border-style: solid; 
+            border-color: #343a40 transparent transparent transparent; 
+            transition: border-color 0.3s;
+        }
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+        /* --- FOOTER (NEW) --- */
+        footer { 
+            text-align: center; 
+            color: #555; /* Match header text color (muted) */
+            background: #ffffff; /* Match header background */
+            padding: 25px; 
+            margin-top: 25px; 
+            font-size: 0.9em; /* This makes it "smaller" */
+            border-radius: 8px; /* This adds "rounded corners" */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03); /* Match header shadow */
+            border-top: 4px solid #005a9c; /* Match header border (on top) */
+            margin-bottom: 20px; /* Add some space at the very bottom */
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        footer p {
+            margin-bottom: 10px; 
+        }
+        
+        /* Style for the download button in footer */
+        footer .nav-btn {
+             margin-top: 10px; 
+             background-color: #6c757d;
+             color: white;
+        }
+        footer .nav-btn:hover {
+             background-color: #5a6268;
+        }
+
+        /* --- CITATION STYLES (NEW) --- */
+        .citations {
+            font-size: 0.95em; 
+            color: #555; /* Match footer text color */
+            margin-top: 15px; 
+            transition: color 0.3s ease;
+        }
+        .citations p {
+            margin-bottom: 5px;
+        }
+        .citations a {
+            color: #005a9c; /* Make links use the theme's main blue */
+            text-decoration: none;
+            word-break: break-all;
+            transition: color 0.3s ease;
+        }
+        .citations a:hover {
+            text-decoration: underline;
+        }
+        /* --- END FOOTER STYLES --- */
+        
+        /* --- DARK MODE STYLES --- */
+        body.dark-mode {
+            color: #c9d1d9; /* Light grey text */
+            background-color: #0d1117; /* Very dark background */
+        }
+
+        body.dark-mode header {
+            background: #161b22; /* Darker grey */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 4px solid #004070; /* Keep border color */
+        }
+
+        body.dark-mode header h1 {
+            color: #58a6ff; /* Lighter blue */
+        }
+
+        body.dark-mode header p {
+            color: #8b949e; /* Muted grey */
+        }
+
+        body.dark-mode .header-link-btn { 
+            color: #58a6ff;
+            border: 1px solid #58a6ff; 
+        }
+
+        body.dark-mode .header-link-btn:hover {
+            background-color: #21262d; /* Dark hover */
+        }
+
+        body.dark-mode .nav-buttons {
+            background-color: #161b22; /* Darker grey */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); 
+        }
+
+        body.dark-mode .nav-btn {
+            background: #21262d; /* Dark grey */
+            color: #58a6ff; /* Lighter blue */
+        }
+
+        body.dark-mode .nav-btn:hover {
+            background: #30363d; /* Lighter dark grey */
+        }
+
+        body.dark-mode .nav-btn.active {
+            background: #005a9c; 
+            color: white;
+        }
+
+        body.dark-mode .dropdown-content {
+            background-color: #161b22;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            border: 1px solid #30363d;
+        }
+
+        body.dark-mode .dropdown-item {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .dropdown-item:hover {
+            background-color: #21262d; 
+        }
+
+        body.dark-mode .dropdown-item.active {
+            background-color: #004070; 
+            color: #c9d1d9;
+        }
+
+        body.dark-mode .content-section {
+            background: #161b22;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-top: 5px solid #005a9c;
+        }
+
+        body.dark-mode h2 {
+            color: #58a6ff;
+            border-bottom: 2px solid #30363d;
+        }
+
+        body.dark-mode h3 {
+            color: #58a6ff;
+        }
+
+        body.dark-mode h4 {
+            color: #c9d1d9;
+        }
+
+        body.dark-mode .operator-card, 
+        body.dark-mode .definition, 
+        body.dark-mode .example-box {
+             background: #21262d;
+             border-left: 4px solid #005a9c;
+        }
+        body.dark-mode .definition {
+             background: #21262d; 
+        }
+         body.dark-mode .example-box {
+             background: #0d1117;
+             border-left-color: #8b949e; 
+             border: 1px solid #30363d;
+         }
+
+        body.dark-mode .operator-card h4 {
+            color: #58a6ff;
+        }
+
+        body.dark-mode .definition strong {
+            color: #58a6ff;
+        }
+
+        body.dark-mode table {
+            background: #161b22;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode th, body.dark-mode td {
+            border: 1px solid #30363d;
+        }
+
+        body.dark-mode th {
+            background: #004070; 
+            color: #c9d1d9;
+        }
+
+        body.dark-mode tr:nth-child(even) {
+            background: #21262d;
+        }
+
+        body.dark-mode tr.highlighted {
+            background: #3e3d23 !important;
+        }
+
+        body.dark-mode .truth-value-true {
+            color: #3fb950;
+        }
+
+        body.dark-mode .truth-value-false {
+            color: #f85149;
+        }
+
+        body.dark-mode .interactive-table-section {
+            background: #0d1117;
+            border: 2px solid #005a9c;
+        }
+
+        body.dark-mode .table-controls label {
+            color: #c9d1d9;
+        }
+
+        body.dark-mode .builder-cell {
+            color: #c9d1d9;
+        }
+        body.dark-mode .builder-cell:hover { background: #30363d; }
+        body.dark-mode .builder-cell.correct { background-color: #0e361a; color: #3fb950; border: 2px solid #28a745; }
+        body.dark-mode .builder-cell.incorrect { background-color: #490206; color: #f85149; border: 2px solid #dc3545; }
+
+        body.dark-mode .quiz-question-card { 
+            background: #21262d; 
+            border: 1px solid #30363d; 
+        }
+        body.dark-mode .quiz-options label { 
+            background: #0d1117; 
+            border: 1px solid #30363d; 
+            color: #c9d1d9; 
+        }
+        body.dark-mode .quiz-options label:hover:not(.disabled) { 
+            background: #30363d; 
+            border-color: #005a9c; 
+        }
+
+        body.dark-mode .quiz-options label.correct {
+            background: #0e361a;
+            border-color: #28a745;
+            color: #3fb950;
+        }
+        body.dark-mode .quiz-options label.incorrect {
+            background: #490206;
+            border-color: #dc3545;
+            color: #f85149;
+        }
+
+        body.dark-mode .feedback-box { 
+            background: #21262d;
+            border: 1px solid #30363d;
+        }
+        body.dark-mode .feedback-box.correct { background: #0e361a; border: 2px solid #28a745; color: #3fb950; }
+        body.dark-mode .feedback-box.incorrect { background: #490206; border: 2px solid #dc3545; color: #f85149; }
+        body.dark-mode .feedback-box a { color: #58a6ff; }
+
+        body.dark-mode #quiz-results-summary { 
+            background: #21262d; 
+            border-left: 5px solid #005a9c; 
+        }
+        body.dark-mode #quiz-results-summary h3 { color: #58a6ff; }
+
+        body.dark-mode .resource-card { 
+            background: #21262d; 
+            border: 1px solid #30363d; 
+            border-left: 5px solid #005a9c; 
+        }
+        body.dark-mode .resource-card a { color: #58a6ff; }
+
+        body.dark-mode .video-placeholder { 
+            background: #30363d; 
+            color: #c9d1d9; 
+        }
+        body.dark-mode .video-placeholder:hover { background-color: #484f58; }
+
+
+        body.dark-mode .modal-content { 
+            background: #161b22; 
+            color: #c9d1d9;
+        }
+        body.dark-mode .modal-close { color: #8b949e; }
+        body.dark-mode .modal-close:hover { color: #c9d1d9; }
+        body.dark-mode .modal-content h2 { color: #58a6ff; }
+        body.dark-mode .modal-content .about-description { color: #8b949e; }
+        body.dark-mode .about-us-list li { color: #c9d1d9; }
+        body.dark-mode .about-us-img { border: 2px solid #30363d; }
+
+        body.dark-mode .cheatsheet-column h3 {
+            color: #58a6ff;
+            border-bottom: 2px solid #005a9c;
+        }
+        body.dark-mode .cheatsheet-column h4 {
+            color: #58a6ff;
+        }
+        body.dark-mode .cheatsheet-table th, 
+        body.dark-mode .cheatsheet-table td {
+            border: 1px solid #30363d;
+        }
+        body.dark-mode .cheatsheet-table th {
+            background: #21262d;
+            color: #58a6ff;
+        }
+
+        body.dark-mode .tooltip .tooltip-text { 
+            background-color: #c9d1d9; 
+            color: #0d1117; 
+        }
+        body.dark-mode .tooltip .tooltip-text::after { 
+            border-color: #c9d1d9 transparent transparent transparent; 
+        }
+
+        body.dark-mode footer { 
+            color: #8b949e; 
+            background: #161b22;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); 
+            border-top: 4px solid #005a9c; 
+        }
+
+        body.dark-mode footer .nav-btn {
+             background-color: #30363d;
+             color: #c9d1d9;
+        }
+        body.dark-mode footer .nav-btn:hover {
+             background-color: #484f58;
+        }
+
+        body.dark-mode .citations {
+            color: #8b949e; 
+        }
+        body.dark-mode .citations a {
+            color: #58a6ff; 
+        }
+        /* --- END DARK MODE STYLES --- */
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 0px; /* Adjust if nav wraps higher */
+            }
+             html {
+                scroll-padding-top: 120px; /* More space needed if nav wraps */
+             }
+            
+            .container {
+                padding: 0 15px 15px 15px;
+            }
+            
+            header {
+                padding: 20px 15px;
+                padding-top: 60px; /* More space for buttons */
+            }
+            header h1 {
+                font-size: 2.2em;
+                padding-top: 0px; /* Reset padding, header has it now */
+            }
+            header p {
+                font-size: 1.1em;
+            }
+            .header-links-container-left { left: 15px; top: 15px; }
+            .header-links-container-right { right: 15px; top: 15px; }
+            .header-link-btn {
+                font-size: 0.8em;
+                padding: 4px 8px;
+            }
+            
+            .nav-buttons {
+                padding: 10px 5px; 
+                gap: 8px;
+            }
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            
+            .content-section {
+                padding: 25px;
+                margin-top: 15px;
+            }
+            
+            h2 { font-size: 1.9em; }
+            h3 { font-size: 1.4em; }
+            h4 { font-size: 1.2em; }
+            
+            .operator-card, .definition, .example-box {
+                padding: 15px;
+            }
+            
+            /* Ensure dropdowns don't go off-screen */
+            .dropdown-content {
+                min-width: 200px;
+                left: 0; /* Align left */
+                transform: none; /* Reset transform */
+            }
+            .dropdown:last-child .dropdown-content {
+                 right: 0; /* Align right for last child */
+                 left: auto;
+            }
+            /* Specific fix for options dropdown on mobile */
+            #options-dropdown {
+                right: 0;
+                left: auto;
+                transform: none;
+            }
+
+
+            .modal-content {
+                padding: 20px;
+            }
+            .modal-content.modal-xlarge {
+                 max-width: 95%; /* Allow cheat sheet to use more width */
+            }
+            .cheatsheet-content {
+                 flex-direction: column; /* Stack columns vertically */
+                 align-items: center; /* Center stacked columns */
+            }
+            .cheatsheet-column {
+                 width: 90%; /* Let columns take most width */
+                 max-width: 400px; /* Limit max width */
+                 min-width: unset; /* Remove min-width */
+            }
+            
+            footer {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+             html {
+                scroll-padding-top: 140px; /* Even more space if needed */
+             }
+             body {
+                padding-top: 0px; /* May need more if nav wraps a lot */
+             }
+             header {
+                 padding-top: 55px; /* Extra space for buttons */
+             }
+             header h1 { font-size: 1.8em; padding-top: 0;}
+             header p { font-size: 1em; }
+             .header-link-btn { font-size: 0.75em; padding: 3px 6px; }
+             
+             .nav-btn { font-size: 0.85em; padding: 6px 12px; }
+             
+             .content-section { padding: 20px; }
+             h2 { font-size: 1.7em; }
+             h3 { font-size: 1.3em; }
+             h4 { font-size: 1.1em; }
+             
+             .quiz-controls { gap: 10px; }
+             #submit-quiz-btn, #reset-quiz-btn { font-size: 1em; padding: 12px 20px; }
+        }
+        
+    </style>
+</head>
+<body class="">
+    <!-- Sticky Nav moved outside the main container -->
+    <div class="nav-buttons">
+        <button class="nav-btn nav-link active" data-section="intro">Introduction</button>
+        
+        <div class="dropdown">
+            <button class="nav-btn" id="dropdown-toggle-btn">Core Concepts ▼</button>
+            <div class="dropdown-content" id="core-concepts-dropdown">
+                <a class="dropdown-item nav-link" data-section="propositions">Propositions</a>
+                <a class="dropdown-item nav-link" data-section="operators">Logical Operators</a>
+                <a class="dropdown-item nav-link" data-section="truth-tables">Truth Tables</a>
+                <a class="dropdown-item nav-link" data-section="equivalence">Logical Equivalence</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <button class="nav-btn" id="dropdown-practice-btn">Practice Zone ▼</button>
+            <div class="dropdown-content" id="practice-dropdown">
+                <a class="dropdown-item nav-link" data-section="practice-quiz">Knowledge Check Quiz</a>
+                <a class="dropdown-item nav-link" data-section="practice-builder">Truth Table Builder</a>
+            </div>
+        </div>
+        
+        <button class="nav-btn nav-link" data-section="resources">Resources</button>
+
+        <!-- === NEW OPTIONS DROPDOWN === -->
+        <div class="dropdown">
+            <div class="dropdown-content" id="options-dropdown">
+                <a class="dropdown-item" id="nav-about-us-toggle" href="#">About Us</a>
+                <a class="dropdown-item" id="nav-toggle-display-btn" href="#">Switch to T/F</a>
+                <a class="dropdown-item" id="nav-dark-mode-toggle" href="#">Switch to Dark Mode</a>
+            </div>
+        </div>
+        <!-- === END NEW DROPDOWN === -->
+    </div>
+
+    <div class="container">
+        <header>
+            <!-- === REMOVED HEADER BUTTONS === -->
+            <h1>Logic and Computer Addition</h1>
+            <p>Understanding Propositions, Logical Operators, and Truth Tables</p>
+        </header>
+
+        
+        <!-- CONTENT SECTIONS wrapped in main -->
+        <main id="main-content">
+            <div id="intro" class="content-section active">
+                <h2>Introduction to Logic</h2>
+                <div class="definition">
+                    <h3>What is Logic?</h3>
+                    <p><strong>Logic</strong> is technically defined as "the science or study of how to evaluate arguments and reasoning." It helps us differentiate correct reasoning from poor reasoning and is fundamental to mathematics and computer science.</p>
+                </div>
+                <h3>Mathematical Logic</h3>
+                <p>Mathematical logic (or symbolic logic) is a branch of mathematics with close connections to computer science. It includes both the mathematical study of logic and the applications of formal logic to other areas of mathematics.</p>
+                <div class="operator-card">
+                    <h4>Four Divisions of Mathematical Logic</h4>
+                    <ul>
+                        <li><strong>Set Theory</strong> - Study of collections of objects</li>
+                        <li><strong>Model Theory</strong> - Study of mathematical structures</li>
+                        <li><strong>Recursion Theory</strong> - Study of computability</li>
+                        <li><strong>Proof Theory</strong> - Study of formal proofs</li>
+                    </ul>
+                </div>
+                <h3>Applications</h3>
+                <p>Logical reasoning is used in:</p>
+                <ul>
+                    <li>Mathematics to prove theorems</li>
+                    <li>Computer science to verify correctness of programs</li>
+                    <li>Philosophy to analyze arguments</li>
+                    <li>Everyday decision-making and critical thinking</li>
+                </ul>
+            </div>
+
+            <div id="propositions" class="content-section">
+                <h2>Propositions</h2>
+                <div class="definition">
+                    <p>A <strong>proposition</strong> (or statement) is a declarative sentence which is either true or false, but not both. The truth value of a proposition is its truth or falsity.</p>
+                </div>
+                <h3>Examples of Propositions</h3>
+                <div class="example-box">
+                    <h4>✓ Valid Propositions:</h4>
+                    <p><span class="truth-value-true">"Manila is the capital of the Philippines."</span> - This is TRUE, therefore it is a proposition.</p>
+                    <p><span class="truth-value-false">"2 + 2 = 5."</span> - This is FALSE, but still a proposition.</p>
+                </div>
+                <div class="example-box">
+                    <h4>✗ Not Propositions:</h4>
+                    <ul>
+                        <li><strong>"What day is it?"</strong> - This is a question; it cannot be true or false.</li>
+                        <li><strong>"Help me, please."</strong> - This is a command; it cannot be true or false.</li>
+                        <li><strong>"He is handsome."</strong> - The subject "he" is not specified, making it neither true nor false.</li>
+                    </ul>
+                </div>
+                <h3>Types of Propositions</h3>
+                <div class="operator-card">
+                    <h4>Simple (Atomic) Propositions</h4>
+                    <p>A proposition that cannot be broken down into smaller propositions.</p>
+                    <p><strong>Example:</strong> "The sky is blue."</p>
+                </div>
+                <div class="operator-card">
+                    <h4>Compound Propositions</h4>
+                    <p>A proposition composed of two or more simple propositions connected by logical connectives such as "and," "or," "if then," "not," "if and only if," and "exclusive-or."</p>
+                    <p><strong>Example:</strong> "The sky is blue AND the grass is green."</p>
+                </div>
+                <h3>Propositional Variables</h3>
+                <p>In formal logic, we use variables like <strong>p</strong>, <strong>q</strong>, and <strong>r</strong> to represent propositions. This allows us to study the structure of logical arguments without focusing on specific content.</p>
+            </div>
+
+            <div id="operators" class="content-section">
+                <h2>Interactive Logical Operators</h2>
+                <p>Select values from the dropdowns to see how different combinations affect the results. The matching row will be highlighted!</p>
+                <div class="operator-card">
+                    <h4>1. Conjunction (AND) - p ∧ q</h4>
+                    <p><strong>Symbol:</strong> ∧</p>
+                    <p><strong>Property:</strong> True only if BOTH p and q are true; otherwise false.</p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="and-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <label>
+                                q:
+                                <select id="and-q">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="and">Reset</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="table-and">
+                                <tbody><tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+                                <tr><td>1</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>1</td><td>0</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>0</td><td>1</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>0</td><td>0</td><td class="truth-value-false">0</td></tr>
+                            </tbody></table>
+                        </div>
+                        <p>This is a <span class="tooltip"><strong>contingency</strong><span class="tooltip-text">A statement that can be either true or false, depending on the truth values of its components.</span></span> because it has both true and false values.</p>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> "Manny Pacquiao is a boxing champion AND man is a mammal."</p>
+                        <p>Both propositions are true, so the conjunction is <span class="truth-value-true">TRUE</span>.</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>2. Disjunction (OR) - p ∨ q</h4>
+                    <p><strong>Symbol:</strong> ∨</p>
+                    <p><strong>Property:</strong> False only if BOTH p and q are false; otherwise true.</p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="or-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <label>
+                                q:
+                                <select id="or-q">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="or">Reset</button>
+                        </div>
+                         <div class="table-wrapper">
+                            <table id="table-or">
+                                <tbody><tr><th>p</th><th>q</th><th>p ∨ q</th></tr>
+                                <tr><td>1</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>1</td><td>0</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>0</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>0</td><td>0</td><td class="truth-value-false">0</td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> "2 + 6 = 9 OR Manny Pacquiao is a boxing champion."</p>
+                        <p>First proposition is false, but second is true, so the disjunction is <span class="truth-value-true">TRUE</span>.</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>3. Negation (NOT) - ~p</h4>
+                    <p><strong>Symbol:</strong> ~ or ¬</p>
+                    <p><strong>Property:</strong> Reverses the truth value of the proposition.</p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="neg-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="neg">Reset</button>
+                        </div>
+                        <!-- No wrapper needed for simple 2-col table -->
+                        <table id="table-neg">
+                            <tbody><tr><th>p</th><th>~p</th></tr>
+                            <tr><td>1</td><td class="truth-value-false">0</td></tr>
+                            <tr><td>0</td><td class="truth-value-true">1</td></tr>
+                        </tbody></table>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> If p = "Sofia is a girl"</p>
+                        <p>Then ~p = "Sofia is not a girl"</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>4. Conditional (IF-THEN) - p → q</h4>
+                    <p><strong>Symbol:</strong> →</p>
+                    <p><strong>Property:</strong> False only when p is true and q is false; otherwise true.</p>
+                    <p><strong>Note:</strong> p is the 
+                        <span class="tooltip">hypothesis (antecedent)
+                            <span class="tooltip-text">The hypothesis of a conditional statement (the 'if' part, 'p' in p → q).</span>
+                        </span>, 
+                        q is the 
+                        <span class="tooltip">conclusion (consequent)
+                            <span class="tooltip-text">The conclusion of a conditional statement (the 'then' part, 'q' in p → q).</span>
+                        </span>
+                    </p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="implies-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <label>
+                                q:
+                                <select id="implies-q">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="implies">Reset</button>
+                        </div>
+                         <div class="table-wrapper">
+                            <table id="table-implies">
+                                <tbody><tr><th>p</th><th>q</th><th>p → q</th></tr>
+                                <tr><td>1</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>1</td><td>0</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>0</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>0</td><td>0</td><td class="truth-value-true">1</td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> "If vinegar is sweet, then sugar is sour."</p>
+                        <p>Both propositions are false, so the conditional is <span class="truth-value-true">TRUE</span>.</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>5. Biconditional (IF AND ONLY IF) - p ↔ q</h4>
+                    <p><strong>Symbol:</strong> ↔</p>
+                    <p><strong>Property:</strong> True when p and q have the same truth value; false when they differ.</p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="iff-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <label>
+                                q:
+                                <select id="iff-q">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="iff">Reset</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="table-iff">
+                                <tbody><tr><th>p</th><th>q</th><th>p ↔ q</th></tr>
+                                <tr><td>1</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>1</td><td>0</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>0</td><td>1</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>0</td><td>0</td><td class="truth-value-true">1</td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> "2 + 8 = 10 if and only if 6 - 3 = 3."</p>
+                        <p>Both propositions are true, so the biconditional is <span class="truth-value-true">TRUE</span>.</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>6. Exclusive-OR (XOR) - p ⊕ q</h4>
+                    <p><strong>Symbol:</strong> ⊕</p>
+                    <p><strong>Property:</strong> True when p and q have opposite truth values; false when they're the same.</p>
+                    <div class="interactive-table-section">
+                        <div class="table-controls">
+                            <label>
+                                p:
+                                <select id="xor-p">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <label>
+                                q:
+                                <select id="xor-q">
+                                    <option value="">All rows</option>
+                                    <option value="1">1</option>
+                                    <option value="0">0</option>
+                                </select>
+                            </label>
+                            <button class="reset-btn" data-operator="xor">Reset</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="table-xor">
+                                <tbody><tr><th>p</th><th>q</th><th>p ⊕ q</th></tr>
+                                <tr><td>1</td><td>1</td><td class="truth-value-false">0</td></tr>
+                                <tr><td>1</td><td>0</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>0</td><td>1</td><td class="truth-value-true">1</td></tr>
+                                <tr><td>0</td><td>0</td><td class="truth-value-false">0</td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <p><strong>Example:</strong> "Sofia will have lunch in Batangas OR Singapore."</p>
+                        <p>She can only be in one place, making this an exclusive-or situation.</p>
+                    </div>
+                </div>
+                <h3>Common Words Associated with Logical Connectives</h3>
+                 <div class="table-wrapper">
+                    <table class="words-table">
+                        <tbody><tr>
+                            <th>Connective</th>
+                            <th>Associated Words/Phrases</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Conjunction (∧)</strong></td>
+                            <td>and, but, also, in addition, moreover</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disjunction (∨)</strong></td>
+                            <td>or</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negation (~)</strong></td>
+                            <td>not, it is false that, it is not the case that</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conditional (→)</strong></td>
+                            <td>if...then, implies, only if, therefore, sufficient condition, necessary condition</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biconditional (↔)</strong></td>
+                            <td>if and only if (iff), equivalent to, necessary and sufficient</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exclusive-or (⊕)</strong></td>
+                            <td>exclusive-or, either...or (but not both)</td>
+                        </tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <div id="truth-tables" class="content-section">
+                <h2>Constructing Truth Tables</h2>
+                <div class="definition">
+                    <p>A <strong>truth table</strong> shows all possible combinations of truth values for propositions and the resulting truth values of compound propositions.</p>
+                </div>
+                <h3>Important Classifications</h3>
+                <div class="operator-card">
+                    <h4><span class="tooltip">Tautology
+                        <span class="tooltip-text">A compound statement that is always true for all possible combinations of truth values (logically true).</span>
+                    </span></h4>
+                    <p>A compound statement that is <strong>always true</strong> for all possible combinations of truth values (logically true).</p>
+                    <p><strong>Example:</strong> p ∨ ~p</p>
+                     <div class="table-wrapper">
+                        <table id="table-tautology-example">
+                            <tbody><tr><th>p</th><th>~p</th><th>p ∨ ~p</th></tr>
+                            <tr><td>1</td><td>0</td><td class="truth-value-true">1</td></tr>
+                            <tr><td>0</td><td>1</td><td class="truth-value-true">1</td></tr>
+                        </tbody></table>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4><span class="tooltip">Contradiction
+                        <span class="tooltip-text">A compound statement that is always false for all possible combinations of truth values (logically false).</span>
+                    </span></h4>
+                    <p>A compound statement that is <strong>always false</strong> for all possible combinations of truth values (logically false).</p>
+                    <p><strong>Example:</strong> p ∧ ~p</p>
+                     <div class="table-wrapper">
+                        <table id="table-contradiction-example">
+                            <tbody><tr><th>p</th><th>~p</th><th>p ∧ ~p</th></tr>
+                            <tr><td>1</td><td>0</td><td class="truth-value-false">0</td></tr>
+                            <tr><td>0</td><td>1</td><td class="truth-value-false">0</td></tr>
+                        </tbody></table>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4><span class="tooltip">Contingency
+                        <span class="tooltip-text">A statement that can be either true or false, depending on the truth values of its components.</span>
+                    </span></h4>
+                    <p>A compound statement that is <strong>neither a tautology nor a contradiction</strong> - it can be either true or false depending on the truth values of its components.</p>
+                    <p><strong>Example:</strong> p ∧ q</p>
+                    <div class="table-wrapper">
+                        <table id="table-contingency-example">
+                            <tbody><tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+                            <tr><td>1</td><td>1</td><td class="truth-value-true">1</td></tr>
+                            <tr><td>1</td><td>0</td><td class="truth-value-false">0</td></tr>
+                            <tr><td>0</td><td>1</td><td class="truth-value-false">0</td></tr>
+                            <tr><td>0</td><td>0</td><td class="truth-value-false">0</td></tr>
+                        </tbody></table>
+                    </div>
+                    <p>Notice the final column has both T and F values, making it a contingency.</p>
+                </div>
+                
+                <h3>Example: Complex Truth Table</h3>
+                <p>Let's construct the truth table for: <strong>(~p ∧ q) ∨ (p ∧ ~q)</strong></p>
+                <div class="table-wrapper">
+                    <table id="table-complex-example">
+                        <tbody><tr>
+                            <th>p</th>
+                            <th>q</th>
+                            <th>~p</th>
+                            <th>~q</th>
+                            <th>~p ∧ q</th>
+                            <th>p ∧ ~q</th>
+                            <th>(~p ∧ q) ∨ (p ∧ ~q)</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td class="truth-value-false">0</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td class="truth-value-true">1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td class="truth-value-true">1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td class="truth-value-false">0</td>
+                        </tr>
+                    </tbody></table>
+                 </div>
+            </div>
+
+            <div id="equivalence" class="content-section">
+                <h2>Logical Equivalence</h2>
+                <div class="definition">
+                    <p>Two propositions are <strong>logically equivalent</strong> if they have the same truth value for every row of the truth table. Symbolically: <strong>x ≡ y</strong></p>
+                </div>
+                <h3>Important Equivalences</h3>
+                <div class="operator-card">
+                    <h4>1. Distributive Law</h4>
+                    <p><strong>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</strong></p>
+                    <p><strong>p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</strong></p>
+                    <p>Conjunction/disjunction distributes over the other operator.</p>
+                </div>
+                <div class="operator-card">
+                    <h4>2. Contrapositive</h4>
+                    <p><strong>p → q ≡ ~q → ~p</strong></p>
+                    <p>A conditional statement is equivalent to its contrapositive.</p>
+                    <div class="example-box">
+                        <p><strong>Example:</strong></p>
+                        <p>"If it is raining, then the ground is wet" ≡ "If the ground is not wet, then it is not raining"</p>
+                    </div>
+                </div>
+                <div class="operator-card">
+                    <h4>3. Biconditional Equivalence</h4>
+                    <p><strong>p ↔ q ≡ (p → q) ∧ (q → p)</strong></p>
+                    <p>A biconditional is equivalent to the conjunction of two conditional statements.</p>
+                </div>
+                <div class="operator-card">
+                    <h4>4. De Morgan's Laws</h4>
+                    <p><strong>~(p ∧ q) ≡ ~p ∨ ~q</strong></p>
+                    <p><strong>~(p ∨ q) ≡ ~p ∧ ~q</strong></p>
+                    <p>The negation of a conjunction/disjunction is equivalent to the disjunction/conjunction of the negations.</p>
+                </div>
+                <h3>Verification Example</h3>
+                <p>To verify <strong>p → q ≡ ~q → ~p</strong>:</p>
+                <div class="table-wrapper">
+                    <table id="table-equivalence-verify">
+                        <tbody><tr>
+                            <th>p</th>
+                            <th>q</th>
+                            <th>p → q</th>
+                            <th>~q</th>
+                            <th>~p</th>
+                            <th>~q → ~p</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>1</td>
+                            <td class="truth-value-true">1</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td class="truth-value-true">1</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>0</td>
+                            <td class="truth-value-false">0</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td class="truth-value-false">0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td class="truth-value-true">1</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td class="truth-value-true">1</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td class="truth-value-true">1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td class="truth-value-true">1</td>
+                        </tr>
+                    </tbody></table>
+                </div>
+                <p>Since columns 3 and 6 are identical, the statements are <strong>logically equivalent</strong>.</p>
+            </div>
+            
+            <!-- === NEW QUIZ HTML === -->
+            <div id="practice-quiz" class="content-section">
+                <h2>Knowledge Check Quiz</h2>
+                <p>Test your understanding of the concepts. Answer the questions one by one.</p>
+                
+                <div id="quiz-results-summary" class="quiz-question-card" style="display: block;"> 
+        <h3>Quiz Complete!</h3> 
+        <p>You scored <strong>5</strong> out of <strong>11</strong>. Keep reviewing and try again! 📖</p> 
+        <button id="restart-quiz-btn" class="action-btn" style="margin-top: 20px;">Restart Quiz</button> 
+    </div>
+                
+                <div id="quiz-container" class="quiz-question-card" style="display: none;">
+                    <h3 id="question-number">Question 11/11</h3>
+                    <p id="question-text">The statement "If it is raining (p), then the ground is wet (q)" is logically equivalent to which statement?</p>
+                    <div id="quiz-options-container" class="quiz-options"></div>
+                    <div id="quiz-feedback" class="feedback-box incorrect" style="display: none;"><h4>Incorrect.</h4><p>The answer is (c), the contrapositive. A conditional statement (p → q) is *always* logically equivalent to its contrapositive (~q → ~p). Answer (a) 'q → p' is the *converse*. Answer (b) '~p → ~q' is the *inverse*. Neither the converse nor the inverse is equivalent to the original statement.</p></div>
+                    <button id="next-question-btn" class="action-btn" style="display: none; margin-top: 20px;">Next Question</button>
+                </div>
+            </div>
+            <!-- === END NEW QUIZ HTML === -->
+
+            
+            <div id="practice-builder" class="content-section">
+                <h2>Interactive Truth Table Builder</h2>
+                <p>Practice makes perfect! Select a logical expression, generate the table, and fill in the missing truth values (click on the '?' cells). Click "Check My Work" to see how you did.</p>
+                
+                <div class="interactive-table-section">
+                    <div class="table-controls">
+                        <label for="builder-select">Choose an expression:</label>
+                        <select id="builder-select" style="padding: 5px; font-size: 1em;">
+                            <option value="">-- Select an Example --</option>
+                            <option value="ex1">(~p ∨ q) → p</option>
+                            <option value="ex2">p ⊕ (p ∧ q)</option>
+                            <option value="ex3">(p → q) ∧ (q → p)</option>
+                            <option value="ex4">~(p ∧ q)</option>
+                            <option value="ex5">(p → q) ∨ (p ∧ ~q) (Tautology)</option>
+                            <option value="ex6">(p ∨ q) ∧ (~p ∧ ~q) (Contradiction)</option>
+                        </select>
+                        <button id="builder-generate-btn" class="action-btn">Generate Table</button>
+                    </div>
+                    <div id="builder-table-container"><div class="table-wrapper"><table><tbody><tr><th>p</th><th>q</th><th>p → q</th><th>q → p</th><th>(p → q) ∧ (q → p)</th></tr><tr><td>1</td><td>1</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td></tr><tr><td>1</td><td>0</td><td class="builder-cell" data-correct-base="F" data-correct="0">?</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="F" data-correct="0">?</td></tr><tr><td>0</td><td>1</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="F" data-correct="0">?</td><td class="builder-cell" data-correct-base="F" data-correct="0">?</td></tr><tr><td>0</td><td>0</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td><td class="builder-cell" data-correct-base="T" data-correct="1">?</td></tr></tbody></table></div><div class="table-controls" style="justify-content: center; margin-top: 15px;"><button id="builder-check-btn" class="action-btn">Check My Work</button><button id="builder-reset-btn" class="reset-btn">Reset Table</button></div><div id="builder-feedback-message" class="feedback-box" style="display: none; margin-top: 20px; text-align: center;"></div></div>
+                </div>
+            </div>
+            
+            <div id="resources" class="content-section">
+                <h2>Learning Resources</h2>
+                <p>Here are some external resources to help you learn more about logic and mathematical reasoning.</p>
+                
+                <!-- NEW CHEAT SHEET CARD -->
+                <div class="resource-card">
+                    <h4>Quick Reference Cheat Sheet</h4>
+                    <p>A concise summary of all propositions, operators, and truth tables discussed on this site. Great for a quick review or for printing.</p>
+                    <button id="cheatsheet-toggle" class="action-btn cheatsheet-btn">View Cheat Sheet</button>
+                </div>
+                
+                <h3>Core Logic &amp; Proofs</h3>
+                
+                <div class="resource-card">
+                    <h4>Internet Encyclopedia of Philosophy (IEP)</h4>
+                    <p>A comprehensive, academic-level article on Propositional Logic, covering its history, operators, and truth tables in great detail.</p>
+                    <a href="https://iep.utm.edu/propositional-logic-sentential-logic/" target="_blank">View Article: Propositional Logic</a>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>Brilliant.org</h4>
+                    <p>An excellent, easy-to-understand wiki page on Propositional Logic with great examples and connection to computer science.</p>
+                    <a href="https://brilliant.org/wiki/propositional-logic/" target="_blank">View Article: Propositional Logic</a>
+                </div>
+
+                <div class="resource-card">
+                    <h4>Lumen Learning: De Morgan's Laws</h4>
+                    <p>A clear and concise explanation of De Morgan's Laws with practical examples of how to negate statements.</p>
+                    <a href="https://courses.lumenlearning.com/waymakermath4libarts/chapter/demorgans-laws/" target="_blank">View Article: De Morgan's Laws</a>
+                </div>
+
+                <h3>Logic &amp; Computer Addition</h3>
+
+                <div class="resource-card">
+                    <h4>Codecademy: Boolean Logic in Programming</h4>
+                    <p>Learn how Boolean logic (AND, OR, NOT) is directly used in programming languages to make decisions.</p>
+                    <a href="https://www.codecademy.com/resources/blog/what-is-boolean-logic/" target="_blank">View Blog Post: What is Boolean Logic?</a>
+                </div>
+
+                <div class="resource-card">
+                    <h4>GeeksforGeeks: Logic Gates</h4>
+                    <p>A detailed guide to all the basic logic gates (AND, OR, NOT, XOR, etc.) that form the building blocks of modern computers.</p>
+                    <a href="https://www.geeksforgeeks.org/digital-logic/logic-gates/" target="_blank">View Article: Logic Gates in Digital Electronics</a>
+                </div>
+
+                <h3>Interactive Tools &amp; Videos</h3>
+                
+                <div class="resource-card">
+                    <h4>Stanford University: Truth Table Generator</h4>
+                    <p>An interactive tool that lets you build your own complex truth tables for any logical expression.</p>
+                    <a href="https://web.stanford.edu/class/cs103/tools/truth-table-tool/" target="_blank">Use the Tool</a>
+                </div>
+
+                <div class="resource-card">
+                    <h4>Video: Logic Gates and Computer Addition</h4>
+                    <p>A fantastic video explaining how to combine logic gates (specifically XOR and AND) to build circuits that can add binary numbers.</p>
+                    <a href="https://www.youtube.com/watch?v=VBDoT8o4q00" target="_blank" class="video-placeholder-link">
+                        <div class="video-placeholder">
+                            <p>Watch: How Computers Add Numbers</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>Video: Introduction to Propositional Logic</h4>
+                    <p>A great overview of the basics, including propositions, operators, and truth tables.</p>
+                    <a href="https://www.youtube.com/watch?v=5NGKbiA04Cw" target="_blank" class="video-placeholder-link">
+                        <div class="video-placeholder">
+                            <p>Watch: Intro to Propositional Logic</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <h4>Video: Truth Tables Tutorial</h4>
+                    <p>A step-by-step tutorial on how to build and analyze complex truth tables.</p>
+                    <a href="https://www.youtube.com/watch?v=VCEYeB3bRW0&amp;list=PL81IATpFpPBiRBb23DtYoZfcY4jK-r5ii" target="_blank" class="video-placeholder-link">
+                        <div class="video-placeholder">
+                            <p>Watch: Truth Tables Tutorial</p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </main> 
+
+        <footer>
+            <p>© 2025 Logic and Computer Addition | Educational Resource</p>
+            <button id="download-html-btn" class="nav-btn" style="background-color: #6c757d; color: white; margin-top: 15px;">Download Page (HTML)</button>
+            
+            <!-- NEW CITATION SECTION -->
+            <div class="citations">
+                <p><strong>Sources:</strong></p>
+                <p><a href="https://www.scribd.com/document/552016189/Logic-and-Computer-Addition" target="_blank" rel="noopener noreferrer">Scribd: Logic and Computer Addition</a></p>
+                <p><a href="https://sites.millersville.edu/bikenaga/math-proof/truth-tables/truth-tables.html" target="_blank" rel="noopener noreferrer">Millersville University: Truth Tables</a></p>
+            </div>
+            <!-- END NEW CITATION SECTION -->
+        </footer>
+    
+    </div> 
+    
+    <!-- Modals remain outside the main container -->
+    <div id="about-us-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close-btn">×</span>
+            <h2>About Us</h2>
+            <p class="about-description">
+                Representing Group of 2 of BSECE-3A of 
+                <img src="images/logo.png" alt="TUP Logo" class="uni-logo"> 
+                TECHNOLOGICAL UNIVERSITY OF THE PHILIPPINES - TAGUIG 
+                in accordance to partial fullfilment of the Subject Mathematics in the Modern World guided by Prof. Maria Leonora Theresa Aguilar.
+            </p>
+            <p>This educational resource was created by:</p>
+            <ul class="about-us-list">
+                <li>
+                    <img src="images/4.jpg" alt="Photo of Jerilyn A. Guardiano" class="about-us-img">
+                    GUARDIANO, Jerilyn A.
+                </li>
+                <li>
+                    <img src="images/3.jpg" alt="Photo of Jerilyn Ann Ilumin" class="about-us-img"> 
+                    ILUMIN, Jerilyn-An L.
+                </li>
+                <li>
+                    <img src="images/2.jpg" alt="Photo of Mikhaelle Dain T Marcelino" class="about-us-img"> 
+                    MARCELINO, Mikhaelle Dain T.
+                </li>
+                <li>
+                    <img src="images/1.jpg" alt="Photo of Lourenz Rendon" class="about-us-img">
+                    RENDON, Lourenz D.
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- NEW CHEAT SHEET MODAL -->
+    <div id="cheatsheet-modal" class="modal-overlay">
+        <div class="modal-content modal-xlarge" id="cheatsheet-content-printable">
+            <span class="modal-close" id="cheatsheet-close-btn">×</span>
+            <h2>Logic Cheat Sheet</h2>
+            <div class="cheatsheet-content">
+                <div class="cheatsheet-column">
+                    <h3>Propositions</h3>
+                    <p><strong>Proposition:</strong> A declarative sentence that is either TRUE (1) or FALSE (0).</p>
+                    <p><strong>Simple:</strong> Cannot be broken down (e.g., "p").</p>
+                    <p><strong>Compound:</strong> Two or more simple propositions joined by operators (e.g., "p ∧ q").</p>
+                    
+                    <h3>Classifications</h3>
+                    <p><strong>Tautology:</strong> A statement that is always TRUE.</p>
+                    <p><strong>Contradiction:</strong> A statement that is always FALSE.</p>
+                    <p><strong>Contingency:</strong> A statement that can be either TRUE or FALSE.</p>
+                    
+                    <h3>Key Equivalences</h3>
+                    <p><strong>Contrapositive:</strong><br> p → q ≡ ~q → ~p</p>
+                    <p><strong>De Morgan's Laws:</strong><br> ~(p ∧ q) ≡ ~p ∨ ~q<br> ~(p ∨ q) ≡ ~p ∧ ~q</p>
+                    <p><strong>Biconditional:</strong><br> p ↔ q ≡ (p → q) ∧ (q → p)</p>
+                </div>
+                <div class="cheatsheet-column">
+                    <h3>Logical Operators (Truth Tables)</h3>
+                    
+                    <h4>1. Negation (NOT)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>~p</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>0</td></tr>
+                            <tr><td>0</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>2. Conjunction (AND)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>q</th><th>p ∧ q</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>1</td><td>1</td></tr>
+                            <tr><td>1</td><td>0</td><td>0</td></tr>
+                            <tr><td>0</td><td>1</td><td>0</td></tr>
+                            <tr><td>0</td><td>0</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>3. Disjunction (OR)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>q</th><th>p ∨ q</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>1</td><td>1</td></tr>
+                            <tr><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><td>0</td><td>1</td><td>1</td></tr>
+                            <tr><td>0</td><td>0</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>4. Conditional (IF-THEN)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>q</th><th>p → q</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>1</td><td>1</td></tr>
+                            <tr><td>1</td><td>0</td><td>0</td></tr>
+                            <tr><td>0</td><td>1</td><td>1</td></tr>
+                            <tr><td>0</td><td>0</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>5. Biconditional (IFF)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>q</th><th>p ↔ q</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>1</td><td>1</td></tr>
+                            <tr><td>1</td><td>0</td><td>0</td></tr>
+                            <tr><td>0</td><td>1</td><td>0</td></tr>
+                            <tr><td>0</td><td>0</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>6. Exclusive-OR (XOR)</h4>
+                    <table class="cheatsheet-table">
+                        <thead><tr><th>p</th><th>q</th><th>p ⊕ q</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>1</td><td>0</td></tr>
+                            <tr><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><td>0</td><td>1</td><td>1</td></tr>
+                            <tr><td>0</td><td>0</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Removed Print Button -->
+        </div>
+    </div>
+    
+    
+    <script>
+        // --- GLOBAL STATE ---
+        let displayMode = 'TF'; // 'TF' or '10'
+
+        // --- NAVIGATION SCRIPT ---
+        
+        function switchTab(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('dropdown-toggle-btn').classList.remove('active');
+            document.getElementById('dropdown-practice-btn').classList.remove('active'); 
+            
+            const newSection = document.getElementById(sectionId);
+            if (newSection) {
+                newSection.classList.add('active');
+            }
+            
+            const newLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+            if (newLink) {
+                newLink.classList.add('active');
+                
+                if (newLink.classList.contains('dropdown-item')) {
+                    const parentDropdown = newLink.closest('.dropdown-content');
+                    if (parentDropdown) {
+                        const parentId = parentDropdown.id;
+                        if (parentId === 'core-concepts-dropdown') {
+                            document.getElementById('dropdown-toggle-btn').classList.add('active');
+                        } else if (parentId === 'practice-dropdown') {
+                            document.getElementById('dropdown-practice-btn').classList.add('active');
+                        }
+                    }
+                }
+            }
+
+            // --- NEW QUIZ LOGIC ---
+            // Start the quiz if the quiz tab is selected
+            if (sectionId === 'practice-quiz') {
+                startQuiz();
+            }
+            // --- END NEW QUIZ LOGIC ---
+        }
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                const sectionId = this.getAttribute('data-section');
+                
+                if (sectionId) {
+                    switchTab(sectionId);
+                     // Scroll slightly below sticky nav
+                    const navHeight = document.querySelector('.nav-buttons').offsetHeight;
+                    const sectionTop = document.getElementById(sectionId).offsetTop;
+                     window.scrollTo({ top: sectionTop - navHeight - 10, behavior: 'smooth' }); // Added offset
+                }
+                
+                if (this.classList.contains('dropdown-item')) {
+                    document.getElementById('core-concepts-dropdown').classList.remove('show');
+                    document.getElementById('practice-dropdown').classList.remove('show');
+                    document.getElementById('options-dropdown').classList.remove('show'); // Close options dropdown too
+                }
+            });
+        });
+
+        document.getElementById('dropdown-toggle-btn').addEventListener('click', function() {
+            document.getElementById('core-concepts-dropdown').classList.toggle('show');
+            document.getElementById('practice-dropdown').classList.remove('show'); 
+            document.getElementById('options-dropdown').classList.remove('show');
+        });
+        
+        document.getElementById('dropdown-practice-btn').addEventListener('click', function() {
+            document.getElementById('practice-dropdown').classList.toggle('show');
+            document.getElementById('core-concepts-dropdown').classList.remove('show'); 
+            document.getElementById('options-dropdown').classList.remove('show');
+        });
+
+    
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.getElementById('core-concepts-dropdown').classList.remove('show');
+                document.getElementById('practice-dropdown').classList.remove('show');
+                document.getElementById('options-dropdown').classList.remove('show');
+            }
+        });
+
+        // --- DISPLAY MODE TOGGLE SCRIPT ---
+        const toggleDisplayBtn = document.getElementById('nav-toggle-display-btn'); // Updated ID
+
+        function updateTableDisplay() {
+            const trueValue = (displayMode === 'TF') ? 'T' : '1';
+            const falseValue = (displayMode === 'TF') ? 'F' : '0';
+
+            document.querySelectorAll('table[id^="table-"], table[id$="-small"], #builder-table-container table, .cheatsheet-table').forEach(table => {
+                table.querySelectorAll('td, th').forEach(cell => { 
+                    const originalText = cell.textContent; 
+                    
+                    if (cell.textContent === 'T' || cell.textContent === '1') {
+                        cell.textContent = trueValue;
+                    } else if (cell.textContent === 'F' || cell.textContent === '0') {
+                        cell.textContent = falseValue;
+                    }
+                    
+                    if (cell.classList.contains('builder-cell')) {
+                        const correct = cell.getAttribute('data-correct');
+                        // Always update data-correct to the current mode's value
+                        if (correct === 'T' || correct === '1') {
+                           cell.setAttribute('data-correct', trueValue);
+                        } else if (correct === 'F' || correct === '0') {
+                           cell.setAttribute('data-correct', falseValue);
+                        }
+                        // Update displayed text only if it's not '?'
+                        if(originalText !== '?') {
+                             if (originalText === 'T' || originalText === '1') {
+                                cell.textContent = trueValue;
+                            } else if (originalText === 'F' || originalText === '0') {
+                                cell.textContent = falseValue;
+                            }
+                        }
+                    }
+                });
+            });
+            
+            document.querySelectorAll('select option').forEach(option => {
+                 if (option.value === 'T' || option.value === '1') {
+                     option.textContent = (displayMode === 'TF') ? 'True' : '1';
+                     option.value = (displayMode === 'TF') ? 'T' : '1'; 
+                 } else if (option.value === 'F' || option.value === '0') {
+                     option.textContent = (displayMode === 'TF') ? 'False' : '0';
+                     option.value = (displayMode === 'TF') ? 'F' : '0'; 
+                 }
+            });
+            
+            resetBuilderCellClick(); 
+        }
+
+        toggleDisplayBtn.addEventListener('click', function(e) {
+            e.preventDefault(); // Prevent link from navigating
+            if (displayMode === 'TF') {
+                displayMode = '10';
+                toggleDisplayBtn.textContent = 'Switch to T/F';
+            } else {
+                displayMode = 'TF';
+                toggleDisplayBtn.textContent = 'Switch to 1/0';
+            }
+            updateTableDisplay();
+            // Close the dropdown after clicking
+            document.getElementById('options-dropdown').classList.remove('show');
+        });
+        
+        // --- NEW DARK MODE SCRIPT ---
+        const darkModeToggleBtn = document.getElementById('nav-dark-mode-toggle');
+
+        darkModeToggleBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.body.classList.toggle('dark-mode');
+            
+            // Save preference to localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                darkModeToggleBtn.textContent = 'Switch to Light Mode';
+            } else {
+                localStorage.setItem('theme', 'light');
+                darkModeToggleBtn.textContent = 'Switch to Dark Mode';
+            }
+            // Close the dropdown
+            document.getElementById('options-dropdown').classList.remove('show');
+        });
+
+        // Apply theme on load
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                darkModeToggleBtn.textContent = 'Switch to Light Mode';
+            } else {
+                document.body.classList.remove('dark-mode');
+                darkModeToggleBtn.textContent = 'Switch to Dark Mode';
+            }
+        }
+        // --- END NEW DARK MODE SCRIPT ---
+
+        // --- INTERACTIVE TABLE SCRIPT ---
+
+        function updateTable(operator) {
+            const trueValue = (displayMode === 'TF') ? 'T' : '1';
+            const falseValue = (displayMode === 'TF') ? 'F' : '0';
+            
+            const pSelectedValueRaw = document.getElementById(`${operator}-p`).value;
+            const qSelectedValueRaw = document.getElementById(`${operator}-q`).value;
+            
+            // Convert selected value 'T'/'F' to '1'/'0' if needed for comparison
+            const pValue = (pSelectedValueRaw === 'T' || pSelectedValueRaw === '1') ? trueValue : (pSelectedValueRaw === 'F' || pSelectedValueRaw === '0') ? falseValue : '';
+            const qValue = (qSelectedValueRaw === 'T' || qSelectedValueRaw === '1') ? trueValue : (qSelectedValueRaw === 'F' || qSelectedValueRaw === '0') ? falseValue : '';
+            
+            const table = document.getElementById(`table-${operator}`);
+            const rows = table.querySelectorAll('tr');
+            
+            rows.forEach(row => row.classList.remove('highlighted'));
+            
+            rows.forEach((row, index) => {
+                if (index === 0) return; // Skip header
+                const cells = row.querySelectorAll('td');
+                const cellP = cells.length >= 1 ? cells[0].textContent : null;
+                const cellQ = cells.length >= 2 ? cells[1].textContent : null;
+
+                let match = false;
+
+                // --- BUG FIX IS HERE ---
+                // We must explicitly check if the value is not an empty string,
+                // not just if it's "truthy" (since '0' is not an empty string).
+                if (pValue !== '' && qValue !== '') { 
+                    // Case 1: Both p and q are selected
+                    match = (cellP === pValue && cellQ === qValue);
+                } else if (pValue !== '') { 
+                    // Case 2: Only p is selected
+                    match = (cellP === pValue);
+                } else if (qValue !== '') { 
+                    // Case 3: Only q is selected
+                     match = (cellQ === qValue);
+                } else { 
+                    // Case 4: Neither is selected (All rows)
+                    match = false; 
+                }
+                // --- END BUG FIX ---
+
+                if (match) {
+                    row.classList.add('highlighted');
+                }
+            });
+        }
+
+       function updateTableNegation() {
+             const trueValue = (displayMode === 'TF') ? 'T' : '1';
+             const falseValue = (displayMode === 'TF') ? 'F' : '0';
+             
+             const pSelectedValue = document.getElementById('neg-p').value;
+             const pValue = (pSelectedValue === 'T' || pSelectedValue === '1') ? trueValue : (pSelectedValue === 'F' || pSelectedValue === '0') ? falseValue : '';
+             
+             const table = document.getElementById('table-neg');
+             const rows = table.querySelectorAll('tr');
+             
+             rows.forEach(row => row.classList.remove('highlighted'));
+             
+             // --- BUG FIX IS HERE ---
+             // Check against empty string '' instead of just (pValue)
+             if (pValue !== '') {
+                 rows.forEach((row, index) => {
+                     if (index === 0) return;
+                     const cells = row.querySelectorAll('td');
+                     if (cells.length >= 1 && cells[0].textContent === pValue) {
+                         row.classList.add('highlighted');
+                     }
+                 });
+             }
+        }
+
+        ['and', 'or', 'implies', 'iff', 'xor'].forEach(operator => {
+            document.getElementById(`${operator}-p`).addEventListener('change', () => updateTable(operator));
+            document.getElementById(`${operator}-q`).addEventListener('change', () => updateTable(operator));
+        });
+
+        document.getElementById('neg-p').addEventListener('change', updateTableNegation);
+
+        document.querySelectorAll('.interactive-table-section .reset-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const operator = this.getAttribute('data-operator');
+                
+                if (operator === 'neg') {
+                    document.getElementById('neg-p').value = '';
+                    updateTableNegation();
+                } else {
+                    document.getElementById(`${operator}-p`).value = '';
+                    document.getElementById(`${operator}-q`).value = '';
+                    updateTable(operator);
+                }
+            });
+        });
+        
+        // --- NEW QUIZ SCRIPT ---
+
+        // 1. Extract quiz data from the old HTML
+        const quizQuestions = [
+            {
+                question: "What is the primary purpose of logic in mathematics and computer science?",
+                options: [
+                    "a) To create complex sentences.",
+                    "b) To study the beauty of mathematical structures.",
+                    "c) To evaluate arguments and differentiate correct from poor reasoning.",
+                    "d) To memorize philosophical arguments."
+                ],
+                answer: "c",
+                reasoning: "The correct answer is (c). Logic is formally defined as the study of how to evaluate arguments and reasoning. While it uses sentences (a) and can be applied to mathematical structures (b) and philosophy (d), its core purpose is to provide a formal system for determining if reasoning is valid."
+            },
+            {
+                question: "Which of the following sentences is a <strong>proposition</strong>?",
+                options: [
+                    "a) Look out!",
+                    "b) What is the date?",
+                    "c) 4 + 2 = 6",
+                    "d) x + 1 = 5"
+                ],
+                answer: "c",
+                reasoning: "A proposition must be a declarative sentence that is either true or false. (a) 'Look out!' is a command. (b) 'What is the date?' is a question. (d) 'x + 1 = 5' is an open sentence (or propositional function) because its truth value depends on the variable 'x'. (c) '4 + 2 = 6' is a declarative sentence that is definitively true, making it a proposition."
+            },
+            {
+                question: "The statement \"The sky is blue AND the grass is green\" is an example of a:",
+                options: [
+                    "a) Simple (Atomic) Proposition",
+                    "b) Compound Proposition",
+                    "c) Contradiction",
+                    "d) Non-proposition"
+                ],
+                answer: "b",
+                reasoning: "The answer is (b) Compound Proposition. It is formed by connecting two simple propositions ('The sky is blue', 'The grass is green') with the logical operator 'AND'. A Simple (Atomic) proposition (a) cannot be broken down further, like 'The sky is blue' on its own."
+            },
+            {
+                question: "Let p = \"It is sunny\" (True) and q = \"It is cold\" (False). What is the truth value of the <strong>conjunction</strong> (p ∧ q)?",
+                options: [
+                    "a) True",
+                    "b) False"
+                ],
+                answer: "b",
+                reasoning: "The answer is (b) False. A conjunction (p ∧ q) is true only if *both* p and q are true. Since q is false, the entire compound statement is false."
+            },
+            {
+                question: "Let p = \"It is sunny\" (True) and q = \"It is cold\" (False). What is the truth value of the <strong>disjunction</strong> (p ∨ q)?",
+                options: [
+                    "a) True",
+                    "b) False"
+                ],
+                answer: "a",
+                reasoning: "The answer is (a) True. A disjunction (p ∨ q) is true if *at least one* of the propositions is true. Since p is true, the entire statement is true. It would only be false if both p and q were false."
+            },
+            {
+                question: "A conditional statement (p → q) is <strong>only</strong> false in which of the following cases?",
+                options: [
+                    "a) p is True, q is True",
+                    "b) p is True, q is False",
+                    "c) p is False, q is True",
+                    "d) p is False, q is False"
+                ],
+                answer: "b",
+                reasoning: "The answer is (b). The conditional (p → q) represents a 'promise'. The only way a promise is broken (i.e., the statement is false) is if the hypothesis (p) is true but the conclusion (q) fails to happen (is false). In all other cases (a, c, d), the promise is considered kept."
+            },
+            {
+                question: "When is the <strong>biconditional</strong> (p ↔ q) statement true?",
+                options: [
+                    "a) Only when p and q are both True.",
+                    "b) Only when p and q have opposite truth values.",
+                    "c) When p and q have the same truth value (both True or both False).",
+                    "d) Only when p and q are both False."
+                ],
+                answer: "c",
+                reasoning: "The answer is (c). The biconditional (p ↔ q) is true if and only if p and q 'match'. This means it's true when both are True *and* when both are False. It is false if their truth values differ (one is T, one is F), as in options (a) and (d) which are incomplete and (b) which is the rule for XOR."
+            },
+            {
+                question: "What is the truth value of (p ⊕ q) if p is True and q is True?",
+                options: [
+                    "a) True",
+                    "b) False"
+                ],
+                answer: "b",
+                reasoning: "The answer is (b) False. The Exclusive-OR (p ⊕ q) means 'one or the other, *but not both*'. Since both p and q are true in this case, the statement is false. It would be true if p=T, q=F or if p=F, q=T."
+            },
+            {
+                question: "A compound statement that is <strong>always false</strong>, regardless of the truth values of its components, is called a:",
+                options: [
+                    "a) Tautology",
+                    "b) Contradiction",
+                    "c) Contingency",
+                    "d) Equivalence"
+                ],
+                answer: "b",
+                reasoning: "The answer is (b) Contradiction. A Contradiction is always false (e.g., p ∧ ~p). A Tautology (a) is always true (e.g., p ∨ ~p). A Contingency (c) can be either true or false."
+            },
+            {
+                question: "According to De Morgan's Laws, what is the logical equivalent of <strong>~(p ∧ q)</strong>?",
+                options: [
+                    "a) ~p ∧ ~q",
+                    "b) p ∨ q",
+                    "c) ~p ∧ q",
+                    "d) ~p ∨ ~q"
+                ],
+                answer: "d",
+                reasoning: "The answer is (d). De Morgan's Laws state that to negate a conjunction (AND), you negate both parts and flip the operator to a disjunction (OR). Thus, ~(p ∧ q) ≡ ~p ∨ ~q. Answer (a) is the negation of (p ∨ q)."
+            },
+            {
+                question: "The statement \"If it is raining (p), then the ground is wet (q)\" is logically equivalent to which statement?",
+                options: [
+                    "a) \"If the ground is wet (q), then it is raining (p).\"",
+                    "b) \"If it is not raining (~p), then the ground is not wet (~q).\"",
+                    "c) \"If the ground is not wet (~q), then it is not raining (~p).\"",
+                    "d) \"It is raining (p) AND the ground is wet (q).\""
+                ],
+                answer: "c",
+                reasoning: "The answer is (c), the contrapositive. A conditional statement (p → q) is *always* logically equivalent to its contrapositive (~q → ~p). Answer (a) 'q → p' is the *converse*. Answer (b) '~p → ~q' is the *inverse*. Neither the converse nor the inverse is equivalent to the original statement."
+            }
+        ];
+
+       let currentQuizQuestionIndex = 0; 
+let quizScore = 0; 
+
+// Get references to the new quiz elements 
+const quizContainer = document.getElementById('quiz-container'); 
+const quizSummaryBox = document.getElementById('quiz-results-summary'); 
+const questionNumberEl = document.getElementById('question-number'); 
+const questionTextEl = document.getElementById('question-text'); 
+const optionsContainerEl = document.getElementById('quiz-options-container'); 
+const feedbackBoxEl = document.getElementById('quiz-feedback'); 
+const nextButtonEl = document.getElementById('next-question-btn'); 
+
+/**
+ * NEW CODE: Handles the answer selection, enforces single choice, and provides feedback.
+ * @param {HTMLInputElement} selectedRadio The radio button input that was changed.
+ * @param {HTMLLabelElement} selectedLabel The label element wrapping the radio button.
+ */
+function selectQuizAnswer(selectedRadio, selectedLabel) {
+    const question = quizQuestions[currentQuizQuestionIndex];
+
+    // 1. Guard clause: Check if the question has already been answered (options disabled)
+    const allOptions = optionsContainerEl.querySelectorAll('label');
+    const isAnswered = Array.from(allOptions).some(label => label.classList.contains('disabled'));
+    
+    if (isAnswered) {
+        // Stop execution if the question is already answered
+        return;
+    }
+    
+    const selectedOption = selectedRadio.value;
+
+    // 2. BUG FIX: Disable all options for the current question to enforce single selection
+    allOptions.forEach(label => {
+        const radioInput = label.querySelector('input[type="radio"]');
+        if (radioInput) {
+            radioInput.disabled = true; // Disable the native input
+        }
+        label.classList.add('disabled'); // Add the disabled visual class (CSS: cursor: not-allowed, opacity: 0.7)
+    });
+
+    // 3. Check answer and update UI/Score
+    if (selectedOption === question.answer) {
+        quizScore++;
+        selectedLabel.classList.add('correct');
+        feedbackBoxEl.innerHTML = `<h4>Correct!</h4><p>${question.reasoning}</p>`;
+        feedbackBoxEl.classList.remove('incorrect');
+        feedbackBoxEl.classList.add('correct');
+    } else {
+        selectedLabel.classList.add('incorrect');
+        
+        // Highlight the correct answer
+        const correctLabel = Array.from(allOptions).find(label => {
+            const radio = label.querySelector('input[type="radio"]');
+            return radio && radio.value === question.answer;
+        });
+        if (correctLabel) {
+            correctLabel.classList.add('correct');
+        }
+        
+        feedbackBoxEl.innerHTML = `<h4>Incorrect.</h4><p>${question.reasoning}</p>`;
+        feedbackBoxEl.classList.remove('correct');
+        feedbackBoxEl.classList.add('incorrect');
+    }
+
+    // 4. Show feedback and next button
+    feedbackBoxEl.style.display = 'block';
+    nextButtonEl.style.display = 'block';
+}
+
+
+function startQuiz() { 
+    currentQuizQuestionIndex = 0; 
+    quizScore = 0; 
+    quizSummaryBox.style.display = 'none'; 
+    quizContainer.style.display = 'block'; 
+    loadQuizQuestion(); 
+} 
+
+function loadQuizQuestion() { 
+    // Reset state 
+    feedbackBoxEl.style.display = 'none'; 
+    nextButtonEl.style.display = 'none'; 
+    optionsContainerEl.innerHTML = ''; // Clear old options 
+    
+    if (currentQuizQuestionIndex >= quizQuestions.length) { 
+        showQuizSummary(); 
+        return; 
+    } 
+    
+    const question = quizQuestions[currentQuizQuestionIndex]; 
+    questionNumberEl.textContent = `Question ${currentQuizQuestionIndex + 1}/${quizQuestions.length}`; 
+    questionTextEl.innerHTML = question.question; // Use innerHTML to render <strong> tags 
+    
+    question.options.forEach((option, index) => { 
+        const optionValue = option.charAt(0); // 'a', 'b', 'c', etc. 
+        const optionId = `q${currentQuizQuestionIndex}_${optionValue}`; 
+        const label = document.createElement('label'); 
+        label.htmlFor = optionId; 
+        const radio = document.createElement('input'); 
+        radio.type = 'radio'; 
+        radio.name = `q${currentQuizQuestionIndex}`; 
+        radio.id = optionId; 
+        radio.value = optionValue; 
+        
+        label.appendChild(radio); 
+        label.appendChild(document.createTextNode(` ${option}`)); // Add the text content 
+        
+        // *** FIX APPLIED HERE: Attach listener to the radio input's 'change' event ***
+        // This ensures the logic runs only after the native radio selection has occurred.
+        radio.addEventListener('change', () => selectQuizAnswer(radio, label));
+        
+        optionsContainerEl.appendChild(label); 
+    }); 
+} 
+
+nextButtonEl.addEventListener('click', () => { 
+    currentQuizQuestionIndex++; 
+    loadQuizQuestion(); 
+}); 
+
+function showQuizSummary() { 
+    quizContainer.style.display = 'none'; 
+    let summaryMessage = `You scored <strong>${quizScore}</strong> out of <strong>${quizQuestions.length}</strong>.`; 
+    
+    if (quizScore === quizQuestions.length) { 
+        summaryMessage += " Perfect score! 🥳"; 
+    } else if (quizScore / quizQuestions.length >= 0.7) { 
+        summaryMessage += " Great job! 👍"; 
+    } else { 
+        summaryMessage += " Keep reviewing and try again! 📖"; 
+    } 
+    
+    quizSummaryBox.innerHTML = ` 
+        <h3>Quiz Complete!</h3> 
+        <p>${summaryMessage}</p> 
+        <button id="restart-quiz-btn" class="action-btn" style="margin-top: 20px;">Restart Quiz</button> 
+    `; 
+    quizSummaryBox.style.display = 'block'; 
+    // Add listener to the new restart button 
+    document.getElementById('restart-quiz-btn').addEventListener('click', startQuiz); 
+} 
+// --- END NEW QUIZ SCRIPT ---
+
+        // --- END NEW QUIZ SCRIPT ---
+
+        
+        document.body.addEventListener('click', function(e) {
+            if (e.target.classList.contains('resource-link')) {
+                switchTab('resources');
+                 const navHeight = document.querySelector('.nav-buttons').offsetHeight;
+                 window.scrollTo({ top: document.getElementById('resources').offsetTop - navHeight - 10, behavior: 'smooth' });
+            }
+        });
+
+        // --- MODAL SCRIPT ---
+        function setupModal(toggleId, modalId, closeId) {
+            const toggleLink = document.getElementById(toggleId);
+            const modal = document.getElementById(modalId);
+            const closeBtn = document.getElementById(closeId);
+            
+            if (!toggleLink || !modal || !closeBtn) return;
+
+            toggleLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.classList.add('show');
+                document.getElementById('options-dropdown').classList.remove('show'); // Close dropdown
+            });
+
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('show');
+            });
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        }
+
+        setupModal('nav-about-us-toggle', 'about-us-modal', 'modal-close-btn'); // Updated ID
+        setupModal('cheatsheet-toggle', 'cheatsheet-modal', 'cheatsheet-close-btn');
+        
+        
+        // --- NEW, MORE ROBUST PRINT LOGIC ---
+        // Set up a listener for the print media query
+        const printMediaQuery = window.matchMedia('print');
+        
+        printMediaQuery.addEventListener('change', function(mql) {
+            if (!mql.matches) {
+                // This event fires when the print dialog is closed (i.e., we are no longer in 'print' media).
+                document.body.classList.remove('printing-cheatsheet');
+            }
+        });
+
+        // Check if print button exists before adding listener
+        const printBtn = document.getElementById('cheatsheet-print-btn');
+        if (printBtn) {
+            printBtn.addEventListener('click', function() {
+                // 1. Add the class to trigger the print styles
+                document.body.classList.add('printing-cheatsheet');
+                
+                // 2. Call window.print()
+                // The 'change' event on printMediaQuery will handle cleanup on modern browsers.
+                window.print();
+                
+                // 3. Fallback for browsers that don't fire the 'change' event (older/buggy ones)
+                // This ensures the class is removed even if the listener fails.
+                setTimeout(function() {
+                    document.body.classList.remove('printing-cheatsheet');
+                }, 1000); // 1 second fallback delay
+            });
+        }
+        // --- END NEW PRINT LOGIC ---
+        
+        
+        // --- INTERACTIVE TRUTH TABLE BUILDER SCRIPT ---
+        const tableBuilderExamples = { 
+            'ex1': {
+                title: '(~p ∨ q) → p',
+                headers: ['p', 'q', '~p', '~p ∨ q', '(~p ∨ q) → p'],
+                rows: [ { p: 'T', q: 'T', col2: 'F', col3: 'T', col4: 'T' }, { p: 'T', q: 'F', col2: 'F', col3: 'F', col4: 'T' }, { p: 'F', q: 'T', col2: 'T', col3: 'T', col4: 'F' }, { p: 'F', q: 'F', col2: 'T', col3: 'T', col4: 'F' } ],
+                classification: 'Contingency' 
+            },
+            'ex2': {
+                title: 'p ⊕ (p ∧ q)',
+                headers: ['p', 'q', 'p ∧ q', 'p ⊕ (p ∧ q)'],
+                rows: [ { p: 'T', q: 'T', col2: 'T', col3: 'F' }, { p: 'T', q: 'F', col2: 'F', col3: 'T' }, { p: 'F', q: 'T', col2: 'F', col3: 'F' }, { p: 'F', q: 'F', col2: 'F', col3: 'F' } ],
+                classification: 'Contingency' 
+            },
+            'ex3': {
+                title: '(p → q) ∧ (q → p)',
+                headers: ['p', 'q', 'p → q', 'q → p', '(p → q) ∧ (q → p)'],
+                rows: [ { p: 'T', q: 'T', col2: 'T', col3: 'T', col4: 'T' }, { p: 'T', q: 'F', col2: 'F', col3: 'T', col4: 'F' }, { p: 'F', q: 'T', col2: 'T', col3: 'F', col4: 'F' }, { p: 'F', q: 'F', col2: 'T', col3: 'T', col4: 'T' } ],
+                classification: 'Contingency' 
+            },
+            'ex4': {
+                title: '~(p ∧ q)',
+                headers: ['p', 'q', 'p ∧ q', '~(p ∧ q)'],
+                rows: [ { p: 'T', q: 'T', col2: 'T', col3: 'F' }, { p: 'T', q: 'F', col2: 'F', col3: 'T' }, { p: 'F', q: 'T', col2: 'F', col3: 'T' }, { p: 'F', q: 'F', col2: 'F', col3: 'T' } ],
+                classification: 'Contingency' 
+            },
+            'ex5': {
+                title: '(p → q) ∨ (p ∧ ~q) (Tautology)',
+                headers: ['p', 'q', 'p → q', '~q', 'p ∧ ~q', '(p → q) ∨ (p ∧ ~q)'],
+                rows: [ { p: 'T', q: 'T', col2: 'T', col3: 'F', col4: 'F', col5: 'T' }, { p: 'T', q: 'F', col2: 'F', col3: 'T', col4: 'T', col5: 'T' }, { p: 'F', q: 'T', col2: 'T', col3: 'F', col4: 'F', col5: 'T' }, { p: 'F', q: 'F', col2: 'T', col3: 'T', col4: 'F', col5: 'T' } ],
+                classification: 'Tautology' 
+            },
+            'ex6': {
+                title: '(p ∨ q) ∧ (~p ∧ ~q) (Contradiction)',
+                headers: ['p', 'q', 'p ∨ q', '~p', '~q', '~p ∧ ~q', '(p ∨ q) ∧ (~p ∧ ~q)'],
+                rows: [ { p: 'T', q: 'T', col2: 'T', col3: 'F', col4: 'F', col5: 'F', col6: 'F' }, { p: 'T', q: 'F', col2: 'T', col3: 'F', col4: 'T', col5: 'F', col6: 'F' }, { p: 'F', q: 'T', col2: 'T', col3: 'T', col4: 'F', col5: 'F', col6: 'F' }, { p: 'F', q: 'F', col2: 'F', col3: 'T', col4: 'T', col5: 'T', col6: 'F' } ],
+                classification: 'Contradiction' 
+            }
+        };
+
+        const builderContainer = document.getElementById('builder-table-container');
+        
+        document.getElementById('builder-generate-btn').addEventListener('click', function() {
+            const selectedExampleId = document.getElementById('builder-select').value;
+            if (!selectedExampleId) {
+                builderContainer.innerHTML = '<p style="color: red;">Please select an example first.</p>';
+                return;
+            }
+            
+            const example = tableBuilderExamples[selectedExampleId];
+            const trueValue = (displayMode === 'TF') ? 'T' : '1';
+            const falseValue = (displayMode === 'TF') ? 'F' : '0';
+            
+            let tableHTML = '<div class="table-wrapper">'; // Wrap builder table
+            tableHTML += '<table>';
+            tableHTML += '<tr>';
+            example.headers.forEach(h => { tableHTML += `<th>${h}</th>`; });
+            tableHTML += '</tr>';
+            
+            example.rows.forEach((row, rowIndex) => {
+                tableHTML += '<tr>';
+                tableHTML += `<td>${row.p === 'T' ? trueValue : falseValue}</td>`;
+                tableHTML += `<td>${row.q === 'T' ? trueValue : falseValue}</td>`;
+                
+                let colIndex = 2; 
+                while(row[`col${colIndex}`] !== undefined) {
+                     const correctValBase = row[`col${colIndex}`]; // Store as T/F
+                     const correctValDisplay = correctValBase === 'T' ? trueValue : falseValue;
+                    tableHTML += `<td class="builder-cell" data-correct-base="${correctValBase}" data-correct="${correctValDisplay}">?</td>`; // Store base T/F too
+                    colIndex++;
+                }
+                
+                tableHTML += '</tr>';
+            });
+            
+            tableHTML += '</table>';
+            tableHTML += '</div>'; // Close wrapper
+            
+            tableHTML += '<div class="table-controls" style="justify-content: center; margin-top: 15px;">';
+            tableHTML += '<button id="builder-check-btn" class="action-btn">Check My Work</button>';
+            tableHTML += '<button id="builder-reset-btn" class="reset-btn">Reset Table</button>';
+            tableHTML += '</div>';
+            tableHTML += '<div id="builder-feedback-message" class="feedback-box" style="display: none; margin-top: 20px; text-align: center;"></div>';
+            
+            builderContainer.innerHTML = tableHTML;
+            resetBuilderCellClick(); 
+        });
+        
+        function handleBuilderCellClick(e) {
+             if (e.target.classList.contains('builder-cell')) {
+                 const cell = e.target;
+                 const trueValue = (displayMode === 'TF') ? 'T' : '1';
+                 const falseValue = (displayMode === 'TF') ? 'F' : '0';
+
+                 cell.classList.remove('correct', 'incorrect');
+                 
+                 if (cell.textContent === '?') {
+                     cell.textContent = trueValue;
+                 } else if (cell.textContent === trueValue) {
+                     cell.textContent = falseValue;
+                 } else {
+                     cell.textContent = '?';
+                 }
+             }
+         }
+         
+         let isBuilderListenerActive = false;
+         function resetBuilderCellClick() {
+             const builderTableExists = builderContainer.querySelector('table');
+             if (builderTableExists) { 
+                 if (isBuilderListenerActive) {
+                    builderContainer.removeEventListener('click', handleBuilderCellClick);
+                 }
+                 builderContainer.addEventListener('click', handleBuilderCellClick);
+                 isBuilderListenerActive = true;
+             } else {
+                  if (isBuilderListenerActive) {
+                    builderContainer.removeEventListener('click', handleBuilderCellClick);
+                    isBuilderListenerActive = false;
+                  }
+             }
+         }
+
+        builderContainer.addEventListener('click', function(e) {
+            
+            if (e.target.id === 'builder-check-btn') {
+                const cells = builderContainer.querySelectorAll('.builder-cell');
+                const feedbackMsg = builderContainer.querySelector('#builder-feedback-message');
+                feedbackMsg.classList.remove('correct', 'incorrect');
+                
+                let allCorrect = true;
+                cells.forEach(cell => {
+                    const correctValue = cell.getAttribute('data-correct'); // Use current display mode value
+                    if (cell.textContent === correctValue) {
+                        cell.classList.add('correct');
+                        cell.classList.remove('incorrect');
+                    } else {
+                        cell.classList.add('incorrect');
+                        cell.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                if (allCorrect) {
+                    const selectedExampleId = document.getElementById('builder-select').value;
+                    const classification = tableBuilderExamples[selectedExampleId].classification;
+                    feedbackMsg.innerHTML = `<h4><span class="truth-value-true">✓ Analysis Complete!</span></h4><p>All values are correct. The final expression is a <strong>${classification}</strong>.</p>`;
+                    feedbackMsg.classList.add('correct');
+                } else {
+                    feedbackMsg.innerHTML = `<h4><span class="truth-value-false">✗ Not quite...</span></h4><p>Some values are incorrect (marked in red). Try again!</p>`;
+                    feedbackMsg.classList.add('incorrect');
+                }
+                feedbackMsg.style.display = 'block';
+            }
+            
+            else if (e.target.id === 'builder-reset-btn') {
+                const cells = builderContainer.querySelectorAll('.builder-cell');
+                cells.forEach(cell => {
+                    cell.textContent = '?';
+                    cell.classList.remove('correct', 'incorrect');
+                });
+                
+                const feedbackMsg = builderContainer.querySelector('#builder-feedback-message');
+                if (feedbackMsg) {
+                    feedbackMsg.style.display = 'none';
+                    feedbackMsg.innerHTML = '';
+                    feedbackMsg.classList.remove('correct', 'incorrect');
+                }
+            }
+        });
+        
+        // --- Download HTML Button ---
+        document.getElementById('download-html-btn').addEventListener('click', function() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'logic_reasoning_site.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        });
+        
+        // --- Initialize default tab ---
+        document.addEventListener('DOMContentLoaded', () => {
+             // --- APPLY SAVED THEME ON LOAD ---
+             applySavedTheme();
+
+             // Find the 'active' link from the HTML and use its data-section
+             const defaultActiveLink = document.querySelector('.nav-link.active');
+             const defaultSection = defaultActiveLink ? defaultActiveLink.getAttribute('data-section') : 'intro';
+             switchTab(defaultSection);
+             
+             document.getElementById('core-concepts-dropdown').classList.remove('show');
+             document.getElementById('practice-dropdown').classList.remove('show');
+             
+             // Update tables to initial display mode (10) on load
+             displayMode = '10'; // Set the mode
+             toggleDisplayBtn.textContent = 'Switch to T/F'; // Set the button text
+             updateTableDisplay(); // Run the function to update all tables
+        });
+
+    </script>
+
+<!-- Floating Gear Dropdown Button -->
+<div class="floating-menu">
+  <button class="floating-btn" aria-label="Settings">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="white">
+      <path d="M19.14,12.94a7.06,7.06,0,0,0,.05-.94,7.06,7.06,0,0,0-.05-.94l2.11-1.65a.5.5,0,0,0,.12-.63l-2-3.46a.5.5,0,0,0-.6-.22l-2.49,1a6.91,6.91,0,0,0-1.63-.94L14.5,2.5a.5.5,0,0,0-.5-.5H10a.5.5,0,0,0-.5.5l-.38,2.6a6.91,6.91,0,0,0-1.63.94l-2.49-1a.5.5,0,0,0-.6.22l-2,3.46a.5.5,0,0,0,.12.63L4.86,11.06a7.06,7.06,0,0,0-.05.94,7.06,7.06,0,0,0,.05.94L2.75,14.59a.5.5,0,0,0-.12.63l2,3.46a.5.5,0,0,0,.6.22l2.49-1a6.91,6.91,0,0,0,1.63.94L9.5,21.5a.5.5,0,0,0,.5.5h4a.5.5,0,0,0,.5-.5l.38-2.6a6.91,6.91,0,0,0,1.63-.94l2.49,1a.5.5,0,0,0,.6-.22l2-3.46a.5.5,0,0,0-.12-.63ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"/>
+    </svg>
+  </button>
+  <div class="floating-options">
+    <button id="about-btn" class="floating-option">About Us</button>
+    <button id="switch-btn" class="floating-option">Switch to 1/0</button>
+    <button id="dark-mode-btn" class="floating-option">Dark Mode</button>
+  </div>
+</div>
+
+<!-- About Us Modal -->
+<div id="about-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <h2>About Us</h2>
+    <p><strong>Representing Group of 2</strong> of <strong>BSECE-3A</strong> of <strong>TECHNOLOGICAL UNIVERSITY OF THE PHILIPPINES - TAGUIG</strong> in accordance to partial fulfillment of the subject <strong>Mathematics in the Modern World</strong>, guided by <strong>Prof. Maria Leonora Theresa Aguilar</strong>.</p>
+    <p>This educational resource was created by:</p>
+    <ul style="list-style:none; padding:0; font-weight:600;">
+      <li>GUARDIANO, Jerilyn A.</li>
+      <li>ILUMIN, Jerilyn-An L.</li>
+      <li>MARCELINO, Mikhaelle Dain T.</li>
+      <li>RENDON, Lourenz D.</li>
+    </ul>
+    <button id="close-about" class="close-btn">Close</button>
+  </div>
+</div>
+
+<style>
+/* Floating Gear Styles */
+.floating-menu {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+}
+
+.floating-btn {
+  background-color: #005a9c;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-btn:hover svg {
+  transform: rotate(90deg);
+}
+
+.floating-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.floating-options {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.floating-option {
+  background: none;
+  border: none;
+  padding: 12px 18px;
+  text-align: left;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: #005a9c;
+  cursor: pointer;
+  width: 160px;
+  transition: background 0.2s ease;
+}
+
+.floating-option:hover {
+  background-color: #e6f0f7;
+}
+
+.floating-menu.show .floating-options {
+  display: flex;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #0d1117;
+  color: #c9d1d9;
+}
+
+body.dark-mode .floating-options {
+  background-color: #161b22;
+}
+
+body.dark-mode .floating-option {
+  color: #58a6ff;
+}
+
+body.dark-mode .floating-option:hover {
+  background-color: #21262d;
+}
+
+/* Modal styling (no layout interference) */
+#about-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+}
+
+#about-modal.show {
+  display: flex !important;
+}
+
+#about-modal .modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-box {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 30px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 10002;
+}
+
+body.dark-mode .modal-box {
+  background: #161b22;
+  color: #c9d1d9;
+}
+
+.close-btn {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #005a9c;
+  color: white;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background-color: #004070;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menu = document.querySelector('.floating-menu');
+  const btn = document.querySelector('.floating-btn');
+  const aboutBtn = document.getElementById('about-btn');
+  const switchBtn = document.getElementById('switch-btn');
+  const darkBtn = document.getElementById('dark-mode-btn');
+  const aboutModal = document.getElementById('about-modal');
+  const closeAbout = document.getElementById('close-about');
+
+  // Toggle dropdown
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('show');
+  });
+
+  // About Us Modal
+  aboutBtn.addEventListener('click', () => {
+    aboutModal.classList.add('show');
+    menu.classList.remove('show');
+  });
+  closeAbout.addEventListener('click', () => aboutModal.classList.remove('show'));
+  aboutModal.addEventListener('click', e => {
+    if (e.target.classList.contains('modal-backdrop')) aboutModal.classList.remove('show');
+  });
+
+  // Switch T/F ↔ 1/0 with label update
+  let tfMode = true;
+  switchBtn.addEventListener('click', () => {
+    tfMode = !tfMode;
+    const tables = document.querySelectorAll('table');
+    tables.forEach(table => {
+      table.querySelectorAll('td').forEach(cell => {
+        const c = cell.textContent.trim().toUpperCase();
+        if (['T', 'F', '1', '0'].includes(c)) {
+          cell.textContent = tfMode
+            ? (c === '1' ? 'T' : c === '0' ? 'F' : c)
+            : (c === 'T' ? '1' : c === 'F' ? '0' : c);
+        }
+      });
+    });
+    switchBtn.textContent = tfMode ? 'Switch to 1/0' : 'Switch to T/F';
+  });
+
+  // Dark Mode toggle with label change
+  darkBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    darkBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    localStorage.setItem('darkMode', isDark);
+  });
+
+  // Load saved mode
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    darkBtn.textContent = 'Light Mode';
+  }
+});
+</script>
+
+</body></html>
